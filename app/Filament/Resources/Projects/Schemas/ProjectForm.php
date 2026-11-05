@@ -6,6 +6,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
@@ -28,6 +29,10 @@ class ProjectForm
                 TextInput::make('year')
                     ->numeric()
                     ->default(date('Y')),
+                Toggle::make('is_highlight')
+                    ->label('Highlight')
+                    ->helperText('Display this project in the highlight section on the homepage (max 6 active; activating a 7th automatically deactivates the oldest).')
+                    ->default(false),
                 TagsInput::make('tag')
                     ->placeholder('Add tags...')
                     ->columnSpanFull(),

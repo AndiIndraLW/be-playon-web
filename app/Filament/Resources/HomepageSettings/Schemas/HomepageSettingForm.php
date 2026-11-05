@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\HomepageSettings\Schemas;
 
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -47,6 +48,41 @@ class HomepageSettingForm
                     ->maxLength(100),
                 TextInput::make('section_1_button_link')
                     ->url(),
+                TextInput::make('problem_frame_title')
+                    ->label('Problem Frame Title')
+                    ->placeholder('Problem Frame')
+                    ->maxLength(255)
+                    ->columnSpanFull(),
+                Textarea::make('problem_frame_text_1')
+                    ->label('Problem Frame Text 1 (01 - Problem)')
+                    ->helperText('First narrative block text (Problem)')
+                    ->rows(3)
+                    ->columnSpanFull(),
+                Textarea::make('problem_frame_text_2')
+                    ->label('Problem Frame Text 2 (02 - Solution)')
+                    ->helperText('Second narrative block text (Solution / Approach)')
+                    ->rows(3)
+                    ->columnSpanFull(),
+                TextInput::make('why_playon_title')
+                    ->label('Kenapa Play-On Title')
+                    ->placeholder('Kenapa Play-On')
+                    ->maxLength(255)
+                    ->columnSpanFull(),
+                Repeater::make('why_playon_items')
+                    ->label('Kenapa Play-On Manifesto Items')
+                    ->schema([
+                        TextInput::make('setup')
+                            ->label('Setup / Contrast (Strikethrough text)')
+                            ->placeholder('EO konvensional berhenti di hari-H.')
+                            ->required(),
+                        TextInput::make('punchline')
+                            ->label('Punchline (Play-On approach)')
+                            ->placeholder('Kami tidak.')
+                            ->required(),
+                    ])
+                    ->collapsible()
+                    ->itemLabel(fn (array $state): ?string => $state['setup'] ?? null)
+                    ->columnSpanFull(),
             ]);
     }
 }

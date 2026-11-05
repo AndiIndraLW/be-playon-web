@@ -25,6 +25,12 @@ class HomepageSettingsTable
                     ->searchable(),
                 TextColumn::make('section_1_button_link')
                     ->searchable(),
+                TextColumn::make('problem_frame_title')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('why_playon_title')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

@@ -20,6 +20,11 @@ For managing global or single-record settings like the Homepage layout, you can 
 | `section_1_text` | `text` | Yes | Primary body/headline text for Section 1 |
 | `section_1_button_text` | `string` | Yes | Label for the Section 1 CTA button |
 | `section_1_button_link` | `string` | Yes | URL / route target for the Section 1 CTA button |
+| `problem_frame_title` | `string` | Yes | Title heading for Problem Frame section (default: 'Problem Frame') |
+| `problem_frame_text_1` | `text` | Yes | First narrative block text for Problem Frame (01 - Problem) |
+| `problem_frame_text_2` | `text` | Yes | Second narrative block text for Problem Frame (02 - Solution) |
+| `why_playon_title` | `string` | Yes | Title heading for Kenapa Play-On section (default: 'Kenapa Play-On') |
+| `why_playon_items` | `json` | Yes | Array of manifesto rows with `setup` and `punchline` fields |
 | `created_at` / `updated_at` | `timestamp` | Yes | Laravel timestamps |
 
 ### Filament Form Component Mapping
@@ -33,6 +38,11 @@ For managing global or single-record settings like the Homepage layout, you can 
 | **Section 1** | Text Content | `Textarea` / `RichEditor` | `Textarea::make('section_1_text')->rows(4)` or `RichEditor::make('section_1_text')` |
 | **Section 1** | Button Text | `TextInput` | `TextInput::make('section_1_button_text')->maxLength(100)` |
 | **Section 1** | Button Link | `TextInput` | `TextInput::make('section_1_button_link')->url()` |
+| **Problem Frame** | Section Title | `TextInput` | `TextInput::make('problem_frame_title')->maxLength(255)->columnSpanFull()` |
+| **Problem Frame** | Narrative Block 1 | `Textarea` | `Textarea::make('problem_frame_text_1')->rows(3)->columnSpanFull()` |
+| **Problem Frame** | Narrative Block 2 | `Textarea` | `Textarea::make('problem_frame_text_2')->rows(3)->columnSpanFull()` |
+| **Kenapa Play-On** | Section Title | `TextInput` | `TextInput::make('why_playon_title')->maxLength(255)->columnSpanFull()` |
+| **Kenapa Play-On** | Manifesto Items | `Repeater` | `Repeater::make('why_playon_items')->schema([TextInput::make('setup')->required(), TextInput::make('punchline')->required()])` |
 
 ---
 

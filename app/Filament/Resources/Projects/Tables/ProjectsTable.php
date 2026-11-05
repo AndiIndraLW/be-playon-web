@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class ProjectsTable
@@ -24,6 +25,9 @@ class ProjectsTable
                 ImageColumn::make('featured_image'),
                 TextColumn::make('year')
                     ->numeric()
+                    ->sortable(),
+                ToggleColumn::make('is_highlight')
+                    ->label('Highlight')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()

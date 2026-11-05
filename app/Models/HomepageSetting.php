@@ -12,6 +12,7 @@ class HomepageSetting extends Model
     {
         return [
             'company_logos' => 'array',
+            'why_playon_items' => 'array',
         ];
     }
 }

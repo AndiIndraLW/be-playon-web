@@ -23,6 +23,24 @@ class ContentSeeder extends Seeder
                 'section_1_text' => 'PLAYON IS AN ESports AND CREATIVE TECHNOLOGY STUDIO SPECIALIZING IN ARENA BROADCASTS, 3D STAGE VISUALS, AND BRAND EXPERIENCES WORLDWIDE.',
                 'section_1_button_text' => 'contact us',
                 'section_1_button_link' => '/contact',
+                'problem_frame_title' => 'Problem Frame',
+                'problem_frame_text_1' => 'Sebagian besar event selesai begitu panggung mati lampu. Ceritanya berhenti di situ padahal justru di situlah brand recall yang sebenarnya baru mulai bekerja.',
+                'problem_frame_text_2' => 'Kami percaya ada cara lain. Cara di mana strategi terasa seperti permainan, dan setiap brief dimainkan habis-habisan sampai babak terakhir.',
+                'why_playon_title' => 'Kenapa Play-On',
+                'why_playon_items' => [
+                    [
+                        'setup' => 'EO konvensional berhenti di hari-H.',
+                        'punchline' => 'Kami tidak.',
+                    ],
+                    [
+                        'setup' => 'Social media agency generik kerjakan semua jenis brand.',
+                        'punchline' => 'Kami cuma satu hal — EVENT— dan mendalaminya habis-habisan.',
+                    ],
+                    [
+                        'setup' => 'Talent agency mem-booking.',
+                        'punchline' => 'Kami membangun ekosistem yang jadi aset brand jangka panjang.',
+                    ],
+                ],
             ]
         );
 

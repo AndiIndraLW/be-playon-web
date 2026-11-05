@@ -13,7 +13,13 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/homepage-settings', [HomepageSettingController::class, 'index']);
+Route::get('/problem-frame', [HomepageSettingController::class, 'problemFrame']);
+Route::get('/homepage-settings/problem-frame', [HomepageSettingController::class, 'problemFrame']);
+Route::get('/why-play-on', [HomepageSettingController::class, 'whyPlayOn']);
+Route::get('/homepage-settings/why-play-on', [HomepageSettingController::class, 'whyPlayOn']);
+Route::get('/kenapa-play-on', [HomepageSettingController::class, 'whyPlayOn']);
 Route::get('/testimonials', [TestimonialController::class, 'index']);
+Route::get('/projects/highlights', [ProjectController::class, 'highlights']);
 Route::get('/projects', [ProjectController::class, 'index']);
 Route::get('/projects/{slug}', [ProjectController::class, 'show']);
 Route::get('/services', [ServiceController::class, 'index']);
