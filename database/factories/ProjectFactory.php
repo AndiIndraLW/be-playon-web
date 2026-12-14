@@ -30,6 +30,7 @@ class ProjectFactory extends Factory
             'gallery' => ['projects/gallery/g1.jpg'],
             'description' => fake()->paragraph(),
             'is_highlight' => false,
+            'is_featured' => false,
         ];
     }
 
@@ -37,6 +38,13 @@ class ProjectFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_highlight' => true,
+        ]);
+    }
+
+    public function featured(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_featured' => true,
         ]);
     }
 }

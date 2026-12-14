@@ -22,12 +22,19 @@ class ProjectsTable
                     ->searchable(),
                 TextColumn::make('sub_title')
                     ->searchable(),
-                ImageColumn::make('featured_image'),
+                TextColumn::make('tags.name')
+                    ->label('Tags')
+                    ->badge(),
+                ImageColumn::make('featured_image')
+                    ->disk('public'),
                 TextColumn::make('year')
                     ->numeric()
                     ->sortable(),
                 ToggleColumn::make('is_highlight')
                     ->label('Highlight')
+                    ->sortable(),
+                ToggleColumn::make('is_featured')
+                    ->label('Featured')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()

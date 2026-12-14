@@ -6,6 +6,7 @@ use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Project extends Model
 {
@@ -22,6 +23,8 @@ class Project extends Model
             'year' => 'integer',
             'is_highlight' => 'boolean',
             'highlighted_at' => 'datetime',
+            'is_featured' => 'boolean',
+            'featured_at' => 'datetime',
         ];
     }
 
@@ -34,6 +37,14 @@ class Project extends Model
                 }
             } else {
                 $project->highlighted_at = null;
+            }
+
+            if ($project->is_featured) {
+                if (! $project->featured_at || ($project->isDirty('is_featured') && $project->getOriginal('is_featured') === false)) {
+                    $project->featured_at = now();
+                }
+            } else {
+                $project->featured_at = null;
             }
         });
 
@@ -56,7 +67,37 @@ class Project extends Model
                     }
                 }
             }
+
+            if ($project->is_featured) {
+                static::where('is_featured', true)
+                    ->where('id', '!=', $project->id)
+                    ->update([
+                        'is_featured' => false,
+                        'featured_at' => null,
+                    ]);
+            }
         });
+    }
+
+    /**
+     * @return BelongsToMany<Tag, $this>
+     */
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->withTimestamps();
+    }
+
+    /**
+     * Keep the legacy JSON `tag` column in sync with attached Tag models.
+     */
+    public function syncLegacyTagColumn(): void
+    {
+        $this->updateQuietly([
+            'tag' => $this->tags()->pluck('name')->values()->all(),
+        ]);
     }
 
     /**
@@ -65,5 +106,13 @@ class Project extends Model
     public function scopeHighlighted(Builder $query): Builder
     {
         return $query->where('is_highlight', true)->orderBy('highlighted_at', 'desc');
+    }
+
+    /**
+     * Scope a query to only include featured projects ordered by newest featured.
+     */
+    public function scopeFeatured(Builder $query): Builder
+    {
+        return $query->where('is_featured', true)->orderBy('featured_at', 'desc')->orderBy('id', 'desc');
     }
 }

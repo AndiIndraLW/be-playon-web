@@ -11,10 +11,19 @@ class ProjectController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $query = Project::query();
+        $query = Project::query()->with('tags');
+
+        if ($request->filled('tag')) {
+            $tagSlug = $request->string('tag')->toString();
+            $query->whereHas('tags', function ($tagQuery) use ($tagSlug): void {
+                $tagQuery->where('slug', $tagSlug);
+            });
+        }
 
         if ($request->boolean('highlight') || $request->boolean('is_highlight')) {
             $query->highlighted();
+        } elseif ($request->boolean('featured') || $request->boolean('is_featured')) {
+            $query->featured();
         } else {
             $query->latest();
         }
@@ -29,6 +38,7 @@ class ProjectController extends Controller
     public function highlights(): JsonResponse
     {
         $highlights = Project::highlighted()
+            ->with('tags')
             ->limit(6)
             ->get();
 
@@ -37,9 +47,22 @@ class ProjectController extends Controller
         ]);
     }
 
+    public function featured(): JsonResponse
+    {
+        $featured = Project::featured()
+            ->with('tags')
+            ->first();
+
+        return response()->json([
+            'data' => $featured,
+        ]);
+    }
+
     public function show(string $slug): JsonResponse
     {
-        $project = Project::where('slug', $slug)->firstOrFail();
+        $project = Project::with('tags')
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return response()->json([
             'data' => $project,

@@ -21,7 +21,8 @@ class ArticlesTable
                     ->searchable(),
                 TextColumn::make('sub_title')
                     ->searchable(),
-                ImageColumn::make('featured_image'),
+                ImageColumn::make('featured_image')
+                    ->disk('public'),
                 TextColumn::make('published_at')
                     ->dateTime()
                     ->sortable(),

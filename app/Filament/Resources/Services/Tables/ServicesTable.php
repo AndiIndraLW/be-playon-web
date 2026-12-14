@@ -21,7 +21,8 @@ class ServicesTable
                     ->searchable(),
                 TextColumn::make('sub_title')
                     ->searchable(),
-                ImageColumn::make('featured_image'),
+                ImageColumn::make('featured_image')
+                    ->disk('public'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

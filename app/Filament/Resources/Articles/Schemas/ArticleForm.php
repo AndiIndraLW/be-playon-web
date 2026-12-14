@@ -28,10 +28,14 @@ class ArticleForm
                 DateTimePicker::make('published_at')
                     ->default(now()),
                 FileUpload::make('featured_image')
+                    ->disk('public')
+                    ->visibility('public')
                     ->image()
                     ->directory('articles/featured')
                     ->columnSpanFull(),
                 FileUpload::make('gallery')
+                    ->disk('public')
+                    ->visibility('public')
                     ->multiple()
                     ->image()
                     ->directory('articles/gallery')
