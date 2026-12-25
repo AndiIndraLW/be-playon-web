@@ -111,4 +111,28 @@ class HomepageSettingTest extends TestCase
             ->assertJsonPath('data.why_playon_title', 'Kenapa Play-On')
             ->assertJsonPath('data.why_playon_items.0.setup', 'A');
     }
+
+    public function test_homepage_settings_returns_most_recently_updated_record(): void
+    {
+        $older = HomepageSetting::create([
+            'hero_title' => 'Old Hero Title',
+        ]);
+
+        HomepageSetting::create([
+            'hero_title' => 'Newer Hero Title',
+        ]);
+
+        $this->getJson('/api/homepage-settings')
+            ->assertOk()
+            ->assertJsonPath('data.hero_title', 'Newer Hero Title');
+
+        $older->forceFill([
+            'hero_title' => 'Updated Older Hero Title',
+            'updated_at' => now()->addMinute(),
+        ])->save();
+
+        $this->getJson('/api/homepage-settings')
+            ->assertOk()
+            ->assertJsonPath('data.hero_title', 'Updated Older Hero Title');
+    }
 }

@@ -18,6 +18,12 @@ class ArticleResource extends Resource
 {
     protected static ?string $model = Article::class;
 
+    protected static ?string $navigationLabel = 'Blog';
+
+    protected static ?string $modelLabel = 'Blog';
+
+    protected static ?string $pluralModelLabel = 'Blog';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

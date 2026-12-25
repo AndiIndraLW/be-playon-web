@@ -11,7 +11,7 @@ class HomepageSettingController extends Controller
 {
     public function index(): JsonResponse
     {
-        $setting = HomepageSetting::first();
+        $setting = $this->latestSetting();
         $highlights = Project::highlighted()
             ->limit(6)
             ->get();
@@ -27,7 +27,7 @@ class HomepageSettingController extends Controller
 
     public function problemFrame(): JsonResponse
     {
-        $setting = HomepageSetting::first();
+        $setting = $this->latestSetting();
 
         $title = $setting?->problem_frame_title ?? 'Problem Frame';
         $text1 = $setting?->problem_frame_text_1;
@@ -48,7 +48,7 @@ class HomepageSettingController extends Controller
 
     public function whyPlayOn(): JsonResponse
     {
-        $setting = HomepageSetting::first();
+        $setting = $this->latestSetting();
 
         $title = $setting?->why_playon_title ?? 'Kenapa Play-On';
         $items = $setting?->why_playon_items ?? [
@@ -74,5 +74,13 @@ class HomepageSettingController extends Controller
                 'why_playon_items' => $items,
             ],
         ]);
+    }
+
+    private function latestSetting(): ?HomepageSetting
+    {
+        return HomepageSetting::query()
+            ->latest('updated_at')
+            ->latest('id')
+            ->first();
     }
 }
